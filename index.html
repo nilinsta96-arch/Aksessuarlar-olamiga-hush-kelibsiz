@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leopard Akses - Sifatli Tanlov Makoni</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Roboto', sans-serif; }
+    body { background-color: #f4f6f9; color: #333; }
+
+    /* Pastki menyu */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; width: 100%;
+      background: white; display: flex; justify-content: space-around;
+      padding: 10px 0; border-top: 1px solid #eee; z-index: 2000;
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+    }
+    .nav-item {
+      text-align: center; cursor: pointer; color: #999; flex: 1; font-size: 11px;
+      position: relative; transition: 0.3s;
+    }
+    .nav-item.active { color: #4CAF50; }
+    .nav-item span { font-size: 22px; display: block; margin-bottom: 2px; }
+    #badge {
+      position: absolute; top: -5px; right: 20%;
+      background: #ff4757; color: white; border-radius: 50%;
+      padding: 2px 6px; font-size: 10px; display: none;
+    }
+
+    /* Sahifalar */
+    .page { display: none; padding: 15px 15px 90px 15px; min-height: 100vh; animation: slideUp 0.3s ease; }
+    .page.active { display: block; }
+    @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+    /* JALB QILUVCHI HEADER */
+    .header { 
+        text-align: center; 
+        padding: 40px 20px; 
+        background: linear-gradient(135deg, #4CAF50 0%, #2e7d32 100%); 
+        color: white; 
+        border-radius: 0 0 30px 30px; 
+        margin: -15px -15px 25px -15px;
+        box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+    }
+    .header h2 { font-size: 1.8rem; letter-spacing: 1px; margin-bottom: 8px; text-transform: uppercase; }
+    .header p { font-size: 0.95rem; opacity: 0.9; font-weight: 300; line-height: 1.4; }
+
+    /* Mahsulotlar Grid */
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
+    .card { background: white; border-radius: 15px; overflow: hidden; position: relative; box-shadow: 0 3px 10px rgba(0,0,0,0.05); display: flex; flex-direction: column; }
+    .heart-btn { position: absolute; top: 10px; right: 10px; background: white; border: none; border-radius: 50%; width: 32px; height: 32px; cursor: pointer; font-size: 18px; color: #ddd; z-index: 5; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+    .heart-btn.active { color: #ff4757; }
+    .card-img { width: 100%; height: 160px; object-fit: cover; }
+    .card-info { padding: 10px; text-align: center; flex-grow: 1; }
+    .price { font-weight: bold; color: #4CAF50; font-size: 1.1rem; margin: 5px 0; }
+    .buy-btn { display: block; background: #4CAF50; color: white; text-decoration: none; padding: 8px; border-radius: 8px; font-size: 12px; font-weight: bold; }
+
+    /* Portfolio Style */
+    .portfolio-card { background: white; padding: 20px; border-radius: 20px; margin-bottom: 20px; text-align: center; border-left: 5px solid #4CAF50; }
+    .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 15px; }
+    .stat-item { background: #f9f9f9; padding: 15px; border-radius: 12px; }
+    .stat-item h4 { color: #4CAF50; font-size: 1.5rem; }
+
+    /* Aloqa */
+    .contact-btn { display: flex; align-items: center; justify-content: center; background: white; padding: 15px; border-radius: 15px; margin-bottom: 10px; text-decoration: none; color: #333; font-weight: bold; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+    .contact-btn span { font-size: 24px; margin-right: 15px; }
+  </style>
+</head>
+<body>
+
+  <!-- 1. ASOSIY OYNA -->
+  <div id="home" class="page active">
+    <div class="header">
+      <h2>LEOPARD AKSES</h2>
+      <p>✨ Sifatda cheksiz, narxda hamyonbop! <br> Telefoningiz uchun eng sara liboslar faqat bizda.</p>
+    </div>
+    <div class="grid" id="main-grid"></div>
+  </div>
+
+  <!-- 2. PORTFOLIO OYNASI -->
+  <div id="portfolio" class="page">
+    <div class="header">
+      <h2>BIZ HAQIMIZDA</h2>
+      <p>5 yillik ishonch va sifatli servis</p>
+    </div>
+    <div class="portfolio-card">
+      <h3>Leopard Akses Jamoasi</h3>
+      <p style="color: #666; margin-top: 10px;">Farg'ona viloyati, O'zbekiston tumanida eng sara aksessuarlar yetkazib beruvchi markaz.</p>
+      <div class="stat-grid">
+        <div class="stat-item"><h4>5000+</h4><p>Mijozlar</p></div>
+        <div class="stat-item"><h4>120+</h4><p>Mahsulotlar</p></div>
+        <div class="stat-item"><h4>24/7</h4><p>Yordam</p></div>
+        <div class="stat-item"><h4>100%</h4><p>Kafolat</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. SARALANGANLAR OYNASI -->
+  <div id="favorites" class="page">
+    <div class="header">
+      <h2>SARALANGANLAR</h2>
+      <p>Sizga yoqqan eng sara to'plam</p>
+    </div>
+    <div class="grid" id="fav-grid"></div>
+    <div id="empty-msg" style="text-align:center; padding: 50px 0; color: #bbb;">
+      <span style="font-size: 50px;">❤️</span><br>Hali hech narsa yo'q
+    </div>
+  </div>
+
+  <!-- 4. ALOQA OYNASI -->
+  <div id="contact" class="page">
+    <div class="header">
+      <h2>ALOQA MARKAZI</h2>
+      <p>Savollaringiz bormi? Bizga bog'laning!</p>
+    </div>
+    <a href="https://t.me/Leopard_akses" class="contact-btn"><span>✈️</span> Telegram Kanalimiz</a>
+    <a href="tel:+998774243637" class="contact-btn"><span>📞</span> +998 77 424 36 37</a>
+    <a href="tel:+998770040204" class="contact-btn"><span>📞</span> +998 77 004 02 04</a>
+  </div>
+
+  <!-- NAVIGATION BAR -->
+  <div class="bottom-nav">
+    <div class="nav-item active" onclick="nav('home', this)"><span>🏠</span>Asosiy</div>
+    <div class="nav-item" onclick="nav('portfolio', this)"><span>💼</span>Portfolio</div>
+    <div class="nav-item" onclick="nav('favorites', this)"><span>❤️</span>Saralangan<div id="badge">0</div></div>
+    <div class="nav-item" onclick="nav('contact', this)"><span>📞</span>Aloqa</div>
+  </div>
+
+  <script>
+    const products = [
+      { id: 1, name: "iPhone 15 Pro Case Premium", price: "65,000", img: "https://images.unsplash.com/photo-1603313011101-31c726a55d43?w=300" },
+      { id: 2, name: "AirPods Pro 2 (ANC Lux)", price: "450,000", img: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=300" },
+      { id: 3, name: "MagSafe 20W Charger", price: "280,000", img: "https://images.unsplash.com/photo-1610944230742-99081f950275?w=300" },
+      { id: 4, name: "Watch Ultra 2 Clone", price: "550,000", img: "https://images.unsplash.com/photo-1617043786394-f977fa12eddf?w=300" },
+      { id: 5, name: "Hoco Powerbank 20k mAh", price: "240,000", img: "https://images.unsplash.com/photo-1589492477829-5e65395b66cc?w=300" },
+      { id: 6, name: "Baseus Magnetic Holder", price: "95,000", img: "https://images.unsplash.com/photo-1512499617640-c74ae3a79d37?w=300" },
+      { id: 7, name: "Gaming Mouse RGB G5", price: "180,000", img: "https://images.unsplash.com/photo-1527443154391-507e9dc6c5cc?w=300" },
+      { id: 8, name: "Mechanical Keyboard", price: "420,000", img: "https://images.unsplash.com/photo-1511467687858-23d96c32e4ae?w=300" },
+      { id: 9, name: "JBL Go 3 Original", price: "380,000", img: "https://images.unsplash.com/photo-1585232351009-aa87416fca90?w=300" },
+      { id: 10, name: "Selfie Stick Bluetooth", price: "110,000", img: "https://images.unsplash.com/photo-1583394838336-acd977736f90?w=300" },
+      { id: 11, name: "Type-C Hub 6-in-1", price: "320,000", img: "https://images.unsplash.com/photo-1591405351990-4726e331f141?w=300" },
+      { id: 12, name: "iPad Smart Folio", price: "190,000", img: "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=300" },
+      { id: 13, name: "Leather Wallet MagSafe", price: "85,000", img: "https://images.unsplash.com/photo-1625517431411-347f6fd35f60?w=300" },
+      { id: 14, name: "Ring Light 36cm + Tripod", price: "280,000", img: "https://images.unsplash.com/photo-1616348436168-de43ad0db179?w=300" },
+      { id: 15, name: "65W GaN Fast Charger", price: "245,000", img: "https://images.unsplash.com/photo-1592890288564-76628a30a657?w=300" },
+      { id: 16, name: "Samsung Buds 2 Pro", price: "850,000", img: "https://images.unsplash.com/photo-1590658006244-78f213b31062?w=300" },
+      { id: 17, name: "PS5 DualSense White", price: "980,000", img: "https://images.unsplash.com/photo-1605902711622-cfb43c4437b5?w=300" },
+      { id: 18, name: "Laptop Aluminum Stand", price: "150,000", img: "https://images.unsplash.com/photo-1527443154391-507e9dc6c5cc?w=300" },
+      { id: 19, name: "Webcam Full HD 1080p", price: "230,000", img: "https://images.unsplash.com/photo-1563191911-e65f8655ebf9?w=300" },
+      { id: 20, name: "Wireless Charger Pad", price: "120,000", img: "https://images.unsplash.com/photo-1586816829391-764539cd227d?w=300" },
+      { id: 21, name: "Aux Cable Gold Plated", price: "15,000", img: "https://images.unsplash.com/photo-1545039234-18cd8ba220a9?w=300" },
+      { id: 22, name: "Micro SD 128GB Evo", price: "140,000", img: "https://images.unsplash.com/photo-1558489580-faa74691fdc5?w=300" },
+      { id: 23, name: "USB-C to Lightning 2m", price: "45,000", img: "https://images.unsplash.com/photo-1586944210218-3a7131f1f745?w=300" },
+      { id: 24, name: "Professional Tripod", price: "175,000", img: "https://images.unsplash.com/photo-1590286335481-1a0438076280?w=300" },
+      { id: 25, name: "Car Vacuum Cleaner", price: "195,000", img: "https://images.unsplash.com/photo-1584949091598-c31daaaa4aa9?w=300" },
+      { id: 26, name: "Mini Bluetooth Speaker", price: "65,000", img: "https://images.unsplash.com/photo-1589003077984-894e133dabab?w=300" },
+      { id: 27, name: "Screen Cleaning Kit", price: "25,000", img: "https://images.unsplash.com/photo-1585333061042-302344795383?w=300" },
+      { id: 28, name: "Watch Silicone Band", price: "35,000", img: "https://images.unsplash.com/photo-1551816230-ef5deaed4a26?w=300" },
+      { id: 29, name: "HDD/SSD Enclosure", price: "55,000", img: "https://images.unsplash.com/photo-1591488320449-011701bb6704?w=300" },
+      { id: 30, name: "Magnetic Phone Ring", price: "20,000", img: "https://images.unsplash.com/photo-1610944230742-99081f950275?w=300" },
+      { id: 31, name: "HDMI 2.1 Cable 4K", price: "45,000", img: "https://images.unsplash.com/photo-1591405351990-4726e331f141?w=300" },
+      { id: 32, name: "WiFi Smart Plug", price: "115,000", img: "https://images.unsplash.com/photo-1558002038-1055907df827?w=300" },
+      { id: 33, name: "External SSD 500GB", price: "680,000", img: "https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?w=300" },
+      { id: 34, name: "Car Bluetooth Receiver", price: "85,000", img: "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=300" },
+      { id: 35, name: "Pencil for iPad", price: "145,000", img: "https://images.unsplash.com/photo-1585338107529-13afc5f02586?w=300" },
+      { id: 36, name: "RGB Gaming Headset", price: "285,000", img: "https://images.unsplash.com/photo-1546435770-a3e426bf472b?w=300" },
+      { id: 37, name: "Laptop Leather Bag", price: "240,000", img: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=300" },
+      { id: 38, name: "Ergonomic Mouse", price: "190,000", img: "https://images.unsplash.com/photo-1527443154391-507e9dc6c5cc?w=300" },
+      { id: 39, name: "Screen Light Bar", price: "320,000", img: "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=300" },
+      { id: 40, name: "LED Strip RGB 5m", price: "95,000", img: "https://images.unsplash.com/photo-1550009158-9ebf69173e03?w=300" },
+      { id: 41, name: "Mini Projector HD", price: "1,250,000", img: "https://images.unsplash.com/photo-1535016120720-40c646bebbfc?w=300" },
+      { id: 42, name: "Scientific Calculator", price: "450,000", img: "https://images.unsplash.com/photo-1510074377623-8cf13fb86c08?w=300" },
+      { id: 43, name: "Drawing Tablet Pen", price: "550,000", img: "https://images.unsplash.com/photo-1560762484-813fc97650a0?w=300" },
+      { id: 44, name: "Streaming Microphone", price: "420,000", img: "https://images.unsplash.com/photo-1590602847861-f357a9332bbc?w=300" },
+      { id: 45, name: "USB Desktop Fan", price: "45,000", img: "https://images.unsplash.com/photo-1619230558487-1738c6411707?w=300" },
+      { id: 46, name: "Cable Management Box", price: "65,000", img: "https://images.unsplash.com/photo-1591488320449-011701bb6704?w=300" },
+      { id: 47, name: "Privacy Filter 14\"", price: "110,000", img: "https://images.unsplash.com/photo-1547082299-de196ea013d6?w=300" },
+      { id: 48, name: "Smart Fingerprint Lock", price: "185,000", img: "https://images.unsplash.com/photo-1510819443834-08492066f17d?w=300" },
+      { id: 49, name: "VR Box 2.0", price: "295,000", img: "https://images.unsplash.com/photo-1592477976530-fa670239226d?w=300" },
+      { id: 50, name: "Universal Travel Plug", price: "125,000", img: "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=300" }
+    ];
+
+    let favs = JSON.parse(localStorage.getItem('favs')) || [];
+
+    function nav(id, el) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+      el.classList.add('active');
+      window.scrollTo(0,0);
+    }
+
+    function render() {
+      const mainGrid = document.getElementById('main-grid');
+      const favGrid = document.getElementById('fav-grid');
+      const badge = document.getElementById('badge');
+      const empty = document.getElementById('empty-msg');
+
+      mainGrid.innerHTML = products.map(p => card(p)).join('');
+      
+      if(favs.length > 0) {
+        favGrid.innerHTML = favs.map(p => card(p)).join('');
+        badge.innerText = favs.length;
+        badge.style.display = "block";
+        empty.style.display = "none";
+      } else {
+        favGrid.innerHTML = "";
+        badge.style.display = "none";
+        empty.style.display = "block";
+      }
+    }
+
+    function card(p) {
+      const isFav = favs.some(f => f.id === p.id);
+      return `
+        <div class="card">
+          <button class="heart-btn ${isFav ? 'active' : ''}" onclick="toggle(${p.id})">❤</button>
+          <img src="${p.img}" class="card-img">
+          <div class="card-info">
+            <h4 style="font-size:0.85rem">${p.name}</h4>
+            <p class="price">${p.price} s.</p>
+            <a href="https://t.me/Leopard_akses" class="buy-btn">BUYURTMA</a>
+          </div>
+        </div>
+      `;
+    }
+
+    function toggle(id) {
+      const p = products.find(x => x.id === id);
+      const i = favs.findIndex(x => x.id === id);
+      if(i === -1) favs.push(p); else favs.splice(i, 1);
+      localStorage.setItem('favs', JSON.stringify(favs));
+      render();
+    }
+
+    render();
+  </script>
+</body>
+</html>
